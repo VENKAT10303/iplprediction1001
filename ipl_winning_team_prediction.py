@@ -6,7 +6,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import LabelEncoder
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score
-df = pd.read_csv(r"C:\Users\venkat thota\OneDrive\Dokumen\internpe\ipldataset.csv")
+df = pd.read_csv("ipldataset.csv")
 match_team_runs = df.groupby(['mid', 'batting_team'])['total'].max().reset_index()
 match_pivot = match_team_runs.pivot(index='mid', columns='batting_team', values='total').fillna(0)
 winners = []
